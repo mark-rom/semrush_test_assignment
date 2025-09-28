@@ -1,0 +1,51 @@
+Feature: Search functionality for "semrush ai" on ecosia.org
+  As a user
+  I want to search for "semrush ai" with different content filters
+  So that I can find relevant information in various formats
+
+  Background:
+    Given I have a web browser installed on my machine
+    And I have opened the main page of ecosia.org in the browser
+
+  @test-1.1
+  Scenario: General Search for "semrush ai"
+    When I input "semrush ai" in the search field at the top of the page
+    And I press the Enter key on the keyboard
+    Then ecosia.org should load the search results in the same browser tab
+    And the "All" button below the search bar should be highlighted in green
+    And a region filter with default region "United States (English)" should be presented under content filters
+    And the search results should consist of links to web resources related to "semrush ai" thematically
+    And the search results should not be filtered by content category
+
+  @test-1.2
+  Scenario: Images Search for "semrush ai"
+    When I input "semrush ai" in the search field at the top of the page
+    And I press the Enter key on the keyboard
+    And I click on the "Images" button below the search bar
+    Then ecosia.org should load the search results in the same browser tab
+    And the "Images" button below the search bar should be highlighted in green
+    And in addition to the region filter with default region, other filters should be available:
+      | Filter Type    |
+      | size          |
+      | color         |
+      | type          |
+      | time          |
+      | layout        |
+      | usage rights  |
+    And the search should be filtered to show only images on the page
+    And the search results should consist of images from web resources related to "semrush ai" thematically
+
+  @test-1.3
+  Scenario: Video Search for "semrush ai"
+    When I input "semrush ai" in the search field at the top of the page
+    And I press the Enter key on the keyboard
+    And I click on the "Videos" button below the search bar
+    Then ecosia.org should load the search results in the same browser tab
+    And the "Videos" button below the search bar should be highlighted in green
+    And in addition to the region filter with default region, other filters should be available:
+      | Filter Type  |
+      | resolutions  |
+      | durations    |
+      | time         |
+    And the search should be filtered to show only links to videos on different platforms
+    And the search results should consist of videos from web resources that have "semrush ai" mentioned in video's name, description, tags, or other metadata

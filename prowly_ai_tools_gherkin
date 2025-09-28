@@ -1,0 +1,32 @@
+Feature: Prowly AI Tools image filtering on ecosia.org
+  As a user
+  I want to filter "prowly ai tools" image search results by various attributes
+  So that I can find images that match specific criteria like color, type, and other visual properties
+
+  Background:
+    Given I have any web browser installed on my machine
+    And I have opened ecosia.org in the browser
+    And I have searched for "prowly ai tools" without quotation marks
+    And I have navigated to the Images page for search results
+
+  @id-2.1 @color-filter @black-and-white
+  Scenario: Filter images by black and white color palette
+    When I click on the "All colors" button
+    And I select "Black and white" from the dropdown menu
+    Then the page should update
+    And the images presented should have predominantly black and white color palette
+
+  @id-2.2 @color-filter @specific-color
+  Scenario: Filter images by specific color circle
+    When I click on the "All colors" button
+    And I select a specific color circle under the "Black and white" option from the dropdown menu
+    Then the page should update
+    And the images presented should have the selected color as their dominant color
+    Or the selected color should be presented on the images
+
+  @id-2.3 @type-filter @gif-images
+  Scenario: Filter images by GIF type
+    When I click on the "All types" button
+    And I select "Gif" from the dropdown menu
+    Then the page should update
+    And all images on the page should contain a small black ellipse with "GIF" text at their bottom right corner
